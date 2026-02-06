@@ -2,8 +2,7 @@ import TelegramBot from "node-telegram-bot-api";
 import { streamChat } from "../service/chat.service";
 import { escapeMarkdown, truncate } from "../interface/formatter";
 
-// Simple state to track ongoing requests per user if needed
-// For now, the backend is stateless, but we might want to prevent overlapping messages
+// Simple state to track ongoing requests per user 
 const userStates = new Map<number, boolean>();
 
 /**
@@ -102,7 +101,7 @@ export function registerHandlers(bot: TelegramBot) {
             }
             break;
           case "tool_start":
-            // Optional: show tool usage in stream
+            // show tool usage in stream
             // fullResponse += `\\n\\n_Using tool: ${escapeMarkdown(event.name || "unknown")}_`;
             break;
         }
@@ -163,7 +162,7 @@ async function updateMessage(
     await bot.editMessageText(formattedText, {
       chat_id: chatId,
       message_id: messageId,
-      parse_mode: "MarkdownV2", // Use MarkdownV2
+      parse_mode: "MarkdownV2", 
     });
   } catch (error: any) {
     // If text is the same, Telegram returns an error - we ignore it
