@@ -15,7 +15,7 @@ export function registerHandlers(bot: TelegramBot) {
     const chatId = msg.chat.id;
     bot.sendMessage(
       chatId,
-      "*Welcome to Somnia Dev Assistant\\!* 🚀\n\nI can help you with your development tasks and answer questions about the Somnia codebase\\. Just send me a message\\!",
+      "*Welcome to Somnia Dev Assistant\\!* \n\nI can help you with your development tasks and answer questions about the Somnia codebase\\. Just send me a message\\!",
       { parse_mode: "MarkdownV2" },
     );
   });
@@ -86,7 +86,7 @@ export function registerHandlers(bot: TelegramBot) {
             break;
           case "error":
             console.error("Backend error event:", event);
-            fullResponse += `\\n\\n❌ *Error:* ${escapeMarkdown(event.message || "Something went wrong")}`;
+            fullResponse += `\n\n❌ *Error:* ${escapeMarkdown(event.message || "Something went wrong")}`;
             break;
           case "final_reason":
             if (
@@ -97,7 +97,7 @@ export function registerHandlers(bot: TelegramBot) {
                 "MAX_TOOL_CALLS_REACHED",
               ].includes(event.exit_reason)
             ) {
-              fullResponse += `\\n\\n⚠️ *Terminated:* ${escapeMarkdown(event.exit_reason)}`;
+              fullResponse += `\n\n⚠️ *Terminated:* ${escapeMarkdown(event.exit_reason)}`;
             }
             break;
           case "tool_start":
